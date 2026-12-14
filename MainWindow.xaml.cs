@@ -10,7 +10,6 @@ namespace KeyView;
 public partial class MainWindow : Window
 {
     const string StartUrl = "https://keyview.example/index.html";
-    const string Help = "W A S D  прокрутка     •     Пробел  экран вниз     •     Q / E  выбор ссылки     •     Enter  открыть     •     1–9  быстрый переход";
     string mode = "images";
     CoreWebView2Environment? environment;
     WebView2? Current => (Tabs.SelectedItem as ListBoxItem)?.Tag as WebView2;
@@ -46,7 +45,7 @@ public partial class MainWindow : Window
         if (Current is not { } page) return;
         Address.Text = page.CoreWebView2?.Source ?? "";
         Title = ((ListBoxItem)Tabs.SelectedItem).Content + " — KeyView";
-        Status.Text = ready ? Help : "Загрузка…";
+        Status.Text = ready ? string.Empty : "Загрузка…";
         page.Focus();
         await ApplyMode();
     }
@@ -135,7 +134,7 @@ public partial class MainWindow : Window
                         Status.Text = "Не удалось открыть страницу — " + args.WebErrorStatus;
                     return;
                 }
-                Status.Text = Help;
+                Status.Text = string.Empty;
                 await ApplyMode();
             };
             if (Pages.Children.Contains(Browser)) core.Navigate(StartUrl);
