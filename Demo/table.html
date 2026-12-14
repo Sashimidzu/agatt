@@ -14,6 +14,7 @@ canvas{width:50%;height:230px;cursor:grab;touch-action:none}canvas:active{cursor
 #scroll{overflow:auto;padding:6px;margin:-6px}
 #grid{display:grid;grid-template-columns:repeat(18,1fr);grid-template-rows:repeat(7,auto) 9px auto auto;gap:4px;min-width:675px}
 #grid button{padding:2px 0 5px;border-radius:7px;background:color-mix(in srgb,var(--c) 14%,#111521);color:var(--c);font-weight:600;font-size:clamp(14px,1.65vw,20px);transition:transform .18s,background .18s}
+#grid button:focus-visible{outline:2px solid white;outline-offset:1px;z-index:1}
 #grid small{display:block;text-align:left;margin-left:4px;font:10px monospace;opacity:.85}
 #grid button:hover,#grid [aria-pressed=true]{background:var(--c);color:#111521;transform:translateY(-3px);box-shadow:0 4px 16px #0005}
 #grid span{align-self:center;text-align:center;color:#a6aec6;font-size:10px}
@@ -24,6 +25,7 @@ footer{padding:16px 0}#legend{display:flex;gap:14px;flex-wrap:wrap}
 <article><section aria-live="polite"><b id="num"></b><h2 id="name"></h2>
 <div id="stats"></div><p id="shells"></p><button id="pause">Пауза</button> <button id="reset">Сбросить вид</button></section>
 <canvas aria-label="Вращайте модель атома мышью или пальцем"></canvas></article>
+<p>Q / E или ← / → — перемещение · Enter — выбрать · 1–9 — по номеру · Esc — выйти из поиска</p>
 <div id="scroll"><div id="grid"><span style="grid-area:6/3">57–71</span><span style="grid-area:7/3">89–103</span></div></div>
 <footer><div id="legend"></div><span>Перетащите атом для вращения · Колесо для масштаба</span></footer>
 <p>Учебная модель нейтрального атома. Орбиты и размеры условны. Для тяжёлых элементов возможны расчётные конфигурации.</p>

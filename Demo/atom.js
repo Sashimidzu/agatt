@@ -97,3 +97,35 @@ function draw(){
 }
 new ResizeObserver(draw).observe(canvas);
 reset();select(5);toggle();
+
+// The browser's link navigator ignores buttons. Navigate this grid by atomic number.
+function focusAtom(i) {
+  const button = buttons[(i + buttons.length) % buttons.length];
+  button.focus({preventScroll:true});
+  button.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+window.addEventListener('keydown', e => {
+  if(e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.isComposing) return;
+  if(e.target === $('search')){
+    if(e.key==='Escape' || (e.key==='Enter' && e.target.reportValidity())){
+      e.preventDefault();
+      focusAtom(selected);
+    }
+    return;
+  }
+  const i=buttons.indexOf(document.activeElement);
+  const current=i<0 ? selected : i;
+  const step={KeyQ:-1, KeyE:1, ArrowLeft:-1, ArrowRight:1}[e.code];
+  if(step) {
+    e.preventDefault();
+    focusAtom(current+step);
+  } else if(/^(Digit|Numpad)[1-9]$/.test(e.code)){
+    e.preventDefault();
+    const index=Number(e.code.at(-1))-1;
+    focusAtom(index);
+    select(index);
+  } else if(e.key==='Enter' && i>=0){
+    e.preventDefault();
+    select(i);
+  }
+},true);
