@@ -1,0 +1,28 @@
+<Window x:Class="KeyView.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:wv="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+ Title="KeyView" Width="1150" Height="820" MinWidth="720" MinHeight="480"
+ WindowStartupLocation="CenterScreen" Background="#12243B" FontSize="15" Loaded="Start">
+ <DockPanel>
+  <DockPanel DockPanel.Dock="Top" Margin="18,14,18,0">
+   <Button Content="KeyView" Click="Home" ToolTip="На стартовую страницу" Background="Transparent" BorderThickness="0" Foreground="#72E3C0" FontSize="21" FontWeight="Bold" Padding="0,0,20,0"/>
+   <Button DockPanel.Dock="Right" Content="Перейти" Click="Go" Background="#72E3C0" BorderThickness="0" Padding="20,7"/>
+   <TextBox x:Name="Address" Padding="9,6" KeyDown="AddressKey" VerticalContentAlignment="Center"/>
+  </DockPanel>
+  <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="18,12">
+   <StackPanel.Resources>
+    <Style TargetType="RadioButton">
+     <Setter Property="Foreground" Value="White"/>
+     <Setter Property="Margin" Value="0,0,24,0"/>
+     <EventSetter Event="Checked" Handler="ChangeMode"/>
+    </Style>
+   </StackPanel.Resources>
+   <RadioButton x:Name="TextOnly" Content="Только текст" Tag="text"/>
+   <RadioButton x:Name="Pictures" Content="Текст + изображения" Tag="images"/>
+   <RadioButton x:Name="Video" Content="Текст + видео" Tag="video"/>
+  </StackPanel>
+  <TextBlock DockPanel.Dock="Bottom" Margin="18,7" Foreground="White" x:Name="Status" Text="Запуск WebView2…" TextTrimming="CharacterEllipsis"/>
+  <wv:WebView2 x:Name="Browser"/>
+ </DockPanel>
+</Window>
