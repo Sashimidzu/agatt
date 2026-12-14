@@ -1,34 +1,27 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><title>Горный Алтай</title>
-<style>
-body{margin:0;background:#f6f5ef;color:#142e40;font:17px/1.5 Arial}
-main{max-width:980px;margin:auto;padding:36px 48px}
-header{display:flex;justify-content:space-between;border-bottom:1px solid #bdc9c4;padding-bottom:16px;font:bold 13px Arial;letter-spacing:2px;color:#22645d}
-article{display:flex;align-items:center;gap:32px;margin:32px 0}
-img,video{width:46%;border-radius:16px}
-h1{font-size:clamp(34px,4.4vw,62px);letter-spacing:-2px;line-height:1.04;margin:14px 0}
-p{color:#485f65}b{color:#b24b2b;font-size:13px;letter-spacing:2px}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-nav div{padding:16px 8px 16px 45px;background:white;border-radius:10px}
-a{color:#11605a;text-decoration:none;font-weight:bold}
-section{margin-top:48px;min-height:65vh;border-top:1px solid #bdc9c4}
-input,button{padding:12px;font:inherit}
-</style>
-<main id="start">
-<header><span>АТЛАС ПУТЕШЕСТВИЙ</span><span>РОССИЯ　 /　 04</span></header>
-<article><div><b>ПУТЕВОДИТЕЛЬ　 •　 СИБИРЬ</b>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Горный Алтай</title>
+<link rel="stylesheet" href="altai/style.css">
+<header>
+<button onclick="overview(true)" class="brand"><svg viewBox="0 0 42 32" width="38" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 28 16 4 30 28H2 M21 13 27 6 40 28H30 M10 15l6 3 5-4"/></svg> Алтай</button>
+<nav><button onclick="overview(false)">Маршрут</button><button onclick="savedOnly=!savedOnly;overview(false)" id="saved">♡ Избранное</button><button onclick="location.href='index.html'">KeyView ↗</button></nav>
+</header>
+<main>
+<div id="list">
+<section class="hero">
+<img src="altai/3.jpg" alt="Катунь у села Чемал">
+<video muted autoplay loop playsinline controls src="ridge.webm" aria-label="Горный пейзаж"></video>
+<div><small>РОССИЯ　 /　 АВТОМАРШРУТ</small>
 <h1>Горный Алтай</h1>
-<p>От берегов Катуни до снежных вершин. Выберите точку маршрута клавишами Q и E или нажмите цифру рядом с названием.</p></div>
-<img src="ridge.svg" alt="Горный хребет на закате"><video controls muted loop src="ridge.webm" poster="ridge.svg"></video></article>
-<h2>Девять остановок</h2><nav></nav>
-<script>
-const places = ['Горно-Алтайск','Манжерок','Остров Патмос','Чемал','Семинский перевал','Чике-Таман','Иня','Акташ','Курайская степь'];
-const notes = ['Начните с Национального музея Республики Алтай.','С канатной дороги видны долина Катуни и озеро.','На скалистый остров ведёт подвесной мост.','Здесь река Чемал впадает в Катунь.','На вершине перевала растут кедры.','С обзорной площадки видны серпантины Чуйского тракта.','У села сохранился старый подвесной мост.','Отсюда начинается дорога к Улаганскому перевалу.','На юге степи видна цепь снежных вершин Северо-Чуйского хребта.'];
-places.forEach((name,i)=>{
- document.querySelector('nav').insertAdjacentHTML('beforeend','<div><a href="#p'+i+'">'+name+'</a></div>');
- document.querySelector('main').insertAdjacentHTML('beforeend','<section id="p'+i+'"><h2>'+name+'</h2><p>'+notes[i]+'</p><a href="#start">К маршруту</a></section>');
-});
-</script>
-<input placeholder="Проверьте ввод WASD"><button onclick="window.open('https://example.org')">window.open</button>
-<div style="width:125vw;padding:36px"><a target="_blank" href="https://example.org">Проверить target="_blank"</a></div>
-</main></html>
+<p>От берегов Катуни до Курайской степи.<br>Девять остановок и один заезд в долину Чемала.</p>
+<button class="primary" onclick="location.hash='p0'">Начать путешествие　→</button></div>
+</section>
+<section id="route">
+<div class="bar"><h2 id="heading">Остановки</h2><input id="query" type="search" aria-label="Поиск по маршруту" placeholder="Найти место…"></div>
+<div id="cards"></div>
+</section>
+</div>
+<section id="detail" hidden></section>
+<details><summary>Фотографии и лицензии</summary><p>Снимки с Wikimedia Commons оптимизированы для экрана. Лицензия каждого снимка сохранена.</p><div id="credits"></div></details>
+</main>
+<script src="altai/credits.js"></script><script src="altai/guide.js"></script></html>
