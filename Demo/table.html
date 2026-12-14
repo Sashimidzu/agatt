@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таблица Менделеева</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111521;color:#f1f3ff;font:14px 'Segoe UI',sans-serif}
+main{max-width:1260px;margin:auto;padding:20px 3%}
+header,article,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(20px,3vw,32px);letter-spacing:-.04em;margin:0}button,input{color:inherit;font:inherit;cursor:pointer;background:#23293a;border:1px solid #ffffff20;border-radius:10px;padding:8px 13px}
+button:hover{background:#363e57}input{cursor:text;width:180px}
+article{background:radial-gradient(circle at 74% 50%,#343660,transparent 45%),#1c2032;border-radius:22px;padding:0 4%;margin:16px 0}
+section{padding:18px 0;flex:1}h2{font-size:clamp(24px,4vw,48px);letter-spacing:-.04em;margin:5px 0}
+p,footer{color:#bbc3df;font-size:13px}b{color:#acdcff;letter-spacing:1px}
+canvas{width:50%;height:230px;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#scroll{overflow:auto;padding:6px;margin:-6px}
+#grid{display:grid;grid-template-columns:repeat(18,1fr);grid-template-rows:repeat(7,auto) 9px auto auto;gap:4px;min-width:675px}
+#grid button{padding:2px 0 5px;border-radius:7px;background:color-mix(in srgb,var(--c) 14%,#111521);color:var(--c);font-weight:600;font-size:clamp(14px,1.65vw,20px);transition:transform .18s,background .18s}
+#grid small{display:block;text-align:left;margin-left:4px;font:10px monospace;opacity:.85}
+#grid button:hover,#grid [aria-pressed=true]{background:var(--c);color:#111521;transform:translateY(-3px);box-shadow:0 4px 16px #0005}
+#grid span{align-self:center;text-align:center;color:#a6aec6;font-size:10px}
+footer{padding:16px 0}#legend{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:600px){canvas{width:100%;height:200px}article{gap:0}section{padding-bottom:0}}
+</style>
+<main><header><h1>Таблица Менделеева</h1><input type="search" id="search" aria-label="Найти элемент" placeholder="Название, символ, №"></header>
+<article><section aria-live="polite"><b id="num"></b><h2 id="name"></h2>
+<div id="stats"></div><p id="shells"></p><button id="pause">Пауза</button> <button id="reset">Сбросить вид</button></section>
+<canvas aria-label="Вращайте модель атома мышью или пальцем"></canvas></article>
+<div id="scroll"><div id="grid"><span style="grid-area:6/3">57–71</span><span style="grid-area:7/3">89–103</span></div></div>
+<footer><div id="legend"></div><span>Перетащите атом для вращения · Колесо для масштаба</span></footer>
+<p>Учебная модель нейтрального атома. Орбиты и размеры условны. Для тяжёлых элементов возможны расчётные конфигурации.</p>
+<button onclick="location.href='index.html'">← KeyView</button></main>
+<script src="elements.js"></script><script src="atom.js"></script></html>

@@ -1,34 +1,31 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><title>Горный Алтай</title>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стартовая — KeyView</title>
 <style>
-body{margin:0;background:#f6f5ef;color:#142e40;font:17px/1.5 Arial}
-main{max-width:980px;margin:auto;padding:36px 48px}
-header{display:flex;justify-content:space-between;border-bottom:1px solid #bdc9c4;padding-bottom:16px;font:bold 13px Arial;letter-spacing:2px;color:#22645d}
-article{display:flex;align-items:center;gap:32px;margin:32px 0}
-img,video{width:46%;border-radius:16px}
-h1{font-size:clamp(34px,4.4vw,62px);letter-spacing:-2px;line-height:1.04;margin:14px 0}
-p{color:#485f65}b{color:#b24b2b;font-size:13px;letter-spacing:2px}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-nav div{padding:16px 8px 16px 45px;background:white;border-radius:10px}
-a{color:#11605a;text-decoration:none;font-weight:bold}
-section{margin-top:48px;min-height:65vh;border-top:1px solid #bdc9c4}
-input,button{padding:12px;font:inherit}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 20% 5%,#ffdec6,transparent 58%),radial-gradient(ellipse at 95% 95%,#bed6f9,transparent 60%),#ede6f5;color:#2c263d;font:16px 'Segoe UI',sans-serif}
+main{width:min(580px,90%);text-align:center;padding:40px 0}
+h1{font-size:clamp(56px,10vw,90px);letter-spacing:-.07em;margin:12px 0 34px;font-weight:600}
+i{display:block;width:60px;height:60px;border-radius:50%;margin:auto;background:radial-gradient(circle at 30% 25%,#fff5ce,#f99a83 32%,#8c65c7 69%,#44398e);box-shadow:0 12px 32px #83449042;position:relative}
+i:after{content:'';position:absolute;inset:19px -16px;border:2px solid white;transform:rotate(-30deg);border-radius:100%}
+form,nav div{background:#ffffffa8;border:1px solid #fff9;border-radius:19px;box-shadow:0 7px 25px #4633700a}
+form{display:flex;padding:7px 7px 7px 19px}input{flex:1;min-width:0;background:none;border:none;font:inherit;outline:none}form:focus-within{outline:2px solid #8e74bb}
+button{color:white;background:#352d49;border:none;font-size:21px;border-radius:13px;width:44px;height:44px;cursor:pointer}
+nav{display:flex;gap:14px;margin-top:18px;flex-wrap:wrap}nav div{flex:1;min-width:215px;padding:21px 10px 21px 42px;text-align:left;transition:.2s}
+nav div:hover{transform:translateY(-3px);background:white}a{color:inherit;text-decoration:none;font-weight:600;display:block}small{display:block;color:#716782;margin-top:6px;font-weight:400}
 </style>
-<main id="start">
-<header><span>АТЛАС ПУТЕШЕСТВИЙ</span><span>РОССИЯ　 /　 04</span></header>
-<article><div><b>ПУТЕВОДИТЕЛЬ　 •　 СИБИРЬ</b>
-<h1>Горный Алтай</h1>
-<p>От берегов Катуни до снежных вершин. Выберите точку маршрута клавишами Q и E или нажмите цифру рядом с названием.</p></div>
-<img src="ridge.svg" alt="Горный хребет на закате"><video controls muted loop src="ridge.webm" poster="ridge.svg"></video></article>
-<h2>Девять остановок</h2><nav></nav>
+<main><i></i><h1>KeyView</h1>
+<form><input aria-label="Адрес сайта" placeholder="Введите адрес сайта" required><button title="Перейти">→</button></form>
+<nav><div><a href="table.html">Таблица Менделеева<small>Демо · 118 атомов в 3D</small></a></div>
+<div><a href="altai.html">Горный Алтай<small>Проверка навигации</small></a></div></nav></main>
 <script>
-const places = ['Горно-Алтайск','Манжерок','Остров Патмос','Чемал','Семинский перевал','Чике-Таман','Иня','Акташ','Курайская степь'];
-const notes = ['Начните с Национального музея Республики Алтай.','С канатной дороги видны долина Катуни и озеро.','На скалистый остров ведёт подвесной мост.','Здесь река Чемал впадает в Катунь.','На вершине перевала растут кедры.','С обзорной площадки видны серпантины Чуйского тракта.','У села сохранился старый подвесной мост.','Отсюда начинается дорога к Улаганскому перевалу.','На юге степи видна цепь снежных вершин Северо-Чуйского хребта.'];
-places.forEach((name,i)=>{
- document.querySelector('nav').insertAdjacentHTML('beforeend','<div><a href="#p'+i+'">'+name+'</a></div>');
- document.querySelector('main').insertAdjacentHTML('beforeend','<section id="p'+i+'"><h2>'+name+'</h2><p>'+notes[i]+'</p><a href="#start">К маршруту</a></section>');
-});
-</script>
-<input placeholder="Проверьте ввод WASD"><button onclick="window.open('https://example.org')">window.open</button>
-<div style="width:125vw;padding:36px"><a target="_blank" href="https://example.org">Проверить target="_blank"</a></div>
-</main></html>
+const input=document.querySelector('input');
+input.oninput=()=>input.setCustomValidity('');
+document.querySelector('form').onsubmit=e=>{
+ e.preventDefault();
+ try{
+  const s=input.value.trim(),u=new URL(s.includes('://')?s:'https://'+s);
+  if(!['http:','https:'].includes(u.protocol))throw Error();
+  location.assign(u.href);
+ }catch{input.setCustomValidity('Проверьте адрес сайта');input.reportValidity()}
+};
+</script></html>
